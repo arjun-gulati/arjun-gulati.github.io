@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Imagined by Arjun</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --card: #f6f7f9;
+    --text: #1a1d23;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --btn: #1a1d23;
+    --btn-text: #ffffff;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --card: #111318;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #23262d;
+      --btn: #f3f4f6;
+      --btn-text: #111318;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 44px 20px 64px; }
+  header { text-align: center; margin-bottom: 30px; }
+  header .heart { font-size: 44px; }
+  h1 { font-size: 28px; margin: 12px 0 8px; letter-spacing: -0.02em; }
+  header p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  /* ---- hero donate card ---- */
+  .donate {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 36px 28px 30px;
+    margin: 30px 0 44px;
+    text-align: center;
+    scroll-margin-top: 20px;
+  }
+  .donate h2 { margin: 0 0 6px; font-size: 23px; letter-spacing: -0.01em; }
+  .donate .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+  .qr { margin: 4px 0 20px; }
+  .qr img {
+    width: 240px; height: 240px; border-radius: 24px;
+    background: #fff; padding: 12px;
+    box-shadow: 0 10px 32px rgba(0,0,0,.14);
+  }
+  .upi-row {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 10px 12px; margin: 0 auto 12px;
+    max-width: 380px;
+  }
+  .upi-row code { flex: 1; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+  button.copy {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  button.copy:active { transform: scale(.97); }
+  a.pay {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--btn); color: var(--btn-text);
+    border-radius: 999px; padding: 15px; font-weight: 700; font-size: 16px;
+    max-width: 380px; margin: 0 auto;
+  }
+  .note { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 14px; }
+
+  /* ---- donation method toggle (UPI / International) ---- */
+  .donate-tabs {
+    display: flex; gap: 4px; max-width: 380px; margin: 0 auto 24px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px; overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .donate-tab {
+    flex: 1; border: none; background: transparent; cursor: pointer;
+    border-radius: 999px; padding: 14px 10px;
+    font-size: 16px; font-weight: 700; color: var(--muted);
+    font-family: inherit; line-height: 1.25;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .donate-tab:focus { outline: none; }
+  .donate-tab:focus-visible {
+    outline: none; border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.14), 0 0 0 2px var(--bg), 0 0 0 4px var(--btn-text);
+  }
+  .donate-tab.active {
+    background: var(--btn); color: var(--btn-text);
+    box-shadow: 0 6px 16px rgba(0,0,0,.14);
+  }
+  .donate-tab .pp {
+    display: block; font-size: 12.5px; font-style: italic; font-weight: 800;
+    color: #4d9fff; letter-spacing: -0.01em; margin-top: 1px;
+  }
+  .donate-tab.active .pp { color: #003087; }
+  .donate-panel { display: none; }
+  .donate-panel.active {
+    display: block;
+    animation: panelIn .35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .intl-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  a.kofi {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(135deg, #00b9fe, #ff5e5b); color: #ffffff;
+    border-radius: 22px; padding: 24px 18px; font-weight: 800; font-size: 21px;
+    letter-spacing: -0.01em;
+    box-shadow: 0 12px 28px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  a.kofi .sub {
+    display: block; font-size: 13.5px; font-weight: 600; color: #fdfdf6; opacity: 1; margin-top: 5px;
+  }
+
+  /* ---- contact card ---- */
+  .contact {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 26px;
+    margin: 0 0 44px;
+    text-align: center;
+  }
+  .contact .mail-ico { font-size: 36px; }
+  .contact h2 { margin: 10px 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .contact p { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  a.mail-btn {
+    display: inline-block; text-decoration: none;
+    background: var(--btn); color: var(--btn-text);
+    border-radius: 999px; padding: 13px 34px;
+    font-weight: 700; font-size: 15px;
+  }
+
+  /* ---- app cards ---- */
+  .apps-head { text-align: center; margin: 0 0 6px; }
+  .apps-head h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .apps-head p { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+  .apps { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 560px) and (max-width: 1099px) {
+    .apps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1120px; }
+    .donate, .contact { max-width: 720px; margin-left: auto; margin-right: auto; }
+    .apps { grid-template-columns: repeat(4, 1fr); }
+  }
+  .app-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 26px 22px;
+    text-align: center;
+    scroll-margin-top: 20px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  a.app-card { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  a.app-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+  a.app-card:active { transform: scale(.98); }
+  .dl-pill {
+    display: inline-block; margin-top: 16px;
+    background: var(--btn); color: var(--btn-text);
+    border-radius: 999px; padding: 9px 22px;
+    font-size: 13.5px; font-weight: 700;
+  }
+  .soon {
+    display: inline-block; margin-top: 16px;
+    border: 1px dashed var(--border); color: var(--muted);
+    border-radius: 999px; padding: 8px 20px;
+    font-size: 13px; font-weight: 600;
+  }
+  .tile {
+    width: 64px; height: 64px; border-radius: 20px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 32px; margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  }
+  #filemaster .tile { background: linear-gradient(135deg, #4361ee, #7c3aed); }
+  #grocery .tile { background: linear-gradient(135deg, #059669, #65a30d); }
+  #emimaster .tile { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+  #calllogvault .tile { background: linear-gradient(135deg, #0891b2, #0ea5e9); }
+  .app-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+  .app-card p { margin: 0; font-size: 14px; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 52px; }
+  footer .sig { font-size: 15px; color: var(--text); font-weight: 600; }
+
+  /* ---- iOS-style motion ---- */
+  .reveal { opacity: 0; transform: translateY(26px); }
+  .reveal.in {
+    opacity: 1; transform: none;
+    transition: opacity .7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform .7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a.pay, a.mail-btn, button.copy, .dl-pill, a.kofi {
+    transition: transform .18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .18s ease;
+  }
+  a.pay:active, a.mail-btn:active, button.copy:active, .dl-pill:active, a.kofi:active { transform: scale(.96); }
+  a.kofi:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(0,0,0,.18); }
+  a.app-card { transition: transform .25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .25s ease; }
+  a.app-card:active { transform: scale(.97); }
+  .qr img { transition: transform .3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .qr img:active { transform: scale(1.04); }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    .reveal.in { transition: none; }
+    .donate-panel.active { animation: none; }
+    html { scroll-behavior: auto; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="reveal">
+    <div class="heart">☕</div>
+    <h1>Buy me a coffee</h1>
+    <p>Every app below is free forever and ad-free.<br>If one of them made your day easier, here's how to say thanks.</p>
+  </header>
+
+  <section class="donate reveal" id="donate">
+    <h2>Support my work</h2>
+    <p class="sub">Pick how you would like to say thanks. It goes straight to keeping these apps free.</p>
+    <div class="donate-tabs" role="tablist" aria-label="Payment method">
+      <button class="donate-tab active" type="button" role="tab" aria-selected="true" data-panel="panel-upi">UPI</button>
+      <button class="donate-tab" type="button" role="tab" aria-selected="false" data-panel="panel-intl">International<span class="pp">PayPal</span></button>
+    </div>
+    <div class="donate-panel active" id="panel-upi" role="tabpanel">
+      <div class="qr"><img src="qr-filemaster.png" alt="UPI QR code"></div>
+      <div class="upi-row">
+        <code id="upi-id">arjun.gulati@ptyes</code>
+        <button class="copy" data-copy="upi-id">Copy</button>
+      </div>
+      <a class="pay" href="upi://pay?pa=arjun.gulati@ptyes&amp;pn=Arjun&amp;cu=INR">Pay via UPI app</a>
+      <p class="note">Works with GPay, PhonePe, Paytm &amp; any UPI app.</p>
+    </div>
+    <div class="donate-panel" id="panel-intl" role="tabpanel">
+      <p class="intl-note">Outside India? Ko-fi checkout accepts cards and PayPal, from anywhere in the world.</p>
+      <a class="kofi" href="https://ko-fi.com/arjungulati" target="_blank" rel="noopener">☕ Buy me a coffee<span class="sub">Support on Ko-fi · any card, anywhere in the world</span></a>
+    </div>
+  </section>
+
+  <section class="contact reveal">
+    <div class="mail-ico">✉️</div>
+    <h2>Say hello</h2>
+    <p>Feedback, feature ideas, or just wanna say hi — my inbox is open.</p>
+    <a class="mail-btn" href="mailto:heyarjungulati@gmail.com">heyarjungulati@gmail.com</a>
+  </section>
+
+  <div class="apps-head reveal">
+    <h2>My apps</h2>
+    <p>The reason this page exists. Free forever, no ads, no accounts.</p>
+  </div>
+  <div class="apps reveal">
+    <!-- TODO: swap href to Play Store URL on launch -->
+    <a class="app-card reveal" id="filemaster" style="transition-delay:.05s" href="file-master-pro.apk" download>
+      <div class="tile">📁</div>
+      <h3>File Master Pro</h3>
+      <p>Your files, tamed — a fast, fully offline file manager with zero ads and zero nonsense.</p>
+      <span class="dl-pill">⬇ Download APK</span>
+    </a>
+    <p style="text-align:center;margin:-6px 0 14px"><a href="https://github.com/arjun-gulati/file-master-pro" style="color:inherit;opacity:.75;font-size:14px">File Master Pro source on GitHub</a></p>
+
+    <!-- TODO: swap href to Play Store URL on launch -->
+    <a class="app-card reveal" id="grocery" style="transition-delay:.15s" href="grocery-master.apk" download>
+      <div class="tile">🛒</div>
+      <h3>Grocery Master</h3>
+      <p>Never overpay for groceries again — smart lists that track live prices for you.</p>
+      <span class="dl-pill">⬇ Download APK</span>
+    </a>
+
+    <!-- TODO: swap href to Play Store URL on launch -->
+    <a class="app-card reveal" id="emimaster" style="transition-delay:.25s" href="emi-master.apk" download>
+      <div class="tile">🧮</div>
+      <h3>EMI Master</h3>
+      <p>Master your EMIs — see what your loan really costs, with no jargon and no catch.</p>
+      <span class="dl-pill">⬇ Download APK</span>
+    </a>
+
+    <a class="app-card reveal" id="calllogvault" style="transition-delay:.35s" href="https://github.com/arjun-gulati/call-log-vault/releases/download/v1.4.2/call-log-vault-v1.4.2.apk" download>
+      <div class="tile">📞</div>
+      <h3>Call Log Vault</h3>
+      <p>Never lose a call again. A fully offline vault that saves your complete call history before Samsung trims it at 2000 entries.</p>
+      <span class="dl-pill">⬇ Download APK</span>
+    </a>
+  </div>
+
+  <footer class="reveal">
+    <div class="sig">Imagined by Arjun</div>
+    <p>Thank you for supporting independent apps. 🙏</p>
+  </footer>
+
+</div>
+<script>
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy');
+      var text = document.getElementById(id).textContent.trim();
+      function done() {
+        var old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = old; }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+</script>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.donate-tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.donate-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === tab.getAttribute('data-panel'));
+      });
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
